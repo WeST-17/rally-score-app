@@ -1,7 +1,7 @@
 # Rally Sports Scoring App
 
 A simple two-team rally scoreboard web app for rally sports played up to 25 points, win by 2. (mostly volleyball). 
-![Screenshot of the scoreboard](./public/score_app_example.png)
+![Screenshot of the scoreboard](https://github.com/WeST-17/rally-score-app/blob/main/volleyball-rally-score-app/public/score_app_example.png)
 
 <br/>
 
