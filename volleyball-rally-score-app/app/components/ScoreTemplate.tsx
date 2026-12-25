@@ -46,7 +46,7 @@ const ScoreTemplate = () => {
         <>
         <div className="relative w-full h-full flex justify-center items-center gap-1 touch-none">
             <section id="teamA" className={`overflow-hidden relative w-1/2 h-full rounded-r-xl flex flex-col justify-center items-center bg-stone-400 dark:bg-red-500/30 outline-4 outline-transparent ${teamAScore >= 25 && teamAScore - teamBScore > 1 ? "outline-white" : ""}`}>
-                <div className="w-full h-full text-[12rem] flex justify-center items-center">
+                <div className="w-full h-full text-[10rem] flex justify-center items-center">
                     <input className="relative -top-4 w-full h-full text-center bg-transparent [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none" id="teamAScore" type="number" value={teamAScore} min={0} max={99} onFocus={(e) => {e.target.select()}} onContextMenu={(e) => e.preventDefault()} onChange={(e) => handleChange(e, setTeamAScore)} inputMode="numeric"/>
                 </div>
                 <div className="z-1 w-full h-fit text-xl flex justify-center items-center gap-2">
