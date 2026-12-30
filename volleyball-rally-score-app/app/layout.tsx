@@ -18,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${notoSansJp.className} h-full antialiased`}
+      className={`${notoSansJp.className} h-full antialiased touch-y-none`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">

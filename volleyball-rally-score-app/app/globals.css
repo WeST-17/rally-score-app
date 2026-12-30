@@ -2,7 +2,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #ffffff;
 }
 
 @theme inline {
@@ -22,6 +22,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: "Noto Sans JP", Arial, Helvetica, sans-serif;
+  overflow: hidden;
 }
 
 .border-test {
@@ -29,12 +30,15 @@ body {
 }
 
 button {
-  transition: all 0.1s ease-in-out;
+  transition: all 0.15s ease-in-out;
+  border-radius: 8px;
+  padding: 5px;
 }
 
-button:hover {
-  background-color: rgba(255, 255, 255, 0.3);
+button:active {
+  background-color: rgba(255, 255, 255, 0.05);
 }
+
 
 @keyframes LoadingIn {
   0% { opacity: 0;}
@@ -43,6 +47,15 @@ button:hover {
 
 .loading {
   opacity: 1;
-  animation: LoadingIn 0.8s ease-in-out forwards ;
-  pointer-events: none;
+  animation: LoadingIn 0.8s ease-in-out forwards;
+}
+
+#teamAScore, #teamBScore {
+  font-size: 12rem;
+}
+
+@media screen and (max-width: 400px) {
+  #teamAScore, #teamBScore {
+    font-size: 8rem;
+  }
 }
