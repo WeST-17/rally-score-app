@@ -55,7 +55,7 @@ const ScoreButton:React.FC<ScoreTemplate> = ( { teamScore, setTeamScore } ) => {
     return (
         <>
             <div className="absolute top-0 w-full h-full" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove}>
-            <button className={`absolute bottom-0 w-full h-1/2 text-5xl flex items-end justify-center ${win ? "opacity-50" : ""} ${teamScore <= 0 ? "opacity-10" : ""}`} onClick={() => minus(setTeamScore, teamScore)} disabled={teamScore <= 0 || touchPosition !== null}>
+            <button className={`absolute bottom-0 w-full h-1/2 text-5xl flex items-end justify-center ${win ? "opacity-50" : ""} ${teamScore <= 0 ? "opacity-10" : ""}`} onClick={() => minus(setTeamScore, teamScore)} disabled={teamScore >= 99 || (touchPosition! < 5 && touchPosition! > -5)}>
                 <FaMinus className="m-5" size={20}/> 
             </button>
 
