@@ -38,8 +38,8 @@ const ScoreButton:React.FC<ScoreTemplate> = ( { teamScore, setTeamScore } ) => {
             return
         }
 
-        const currentTouch = e.touches[0].clientY
-        const diff = touchDown - currentTouch
+        const currentTouch = e.touches[0].clientY;
+        const diff = touchDown - currentTouch;
 
         if (diff < -5) {
             minus(setTeamScore, teamScore);
@@ -49,17 +49,17 @@ const ScoreButton:React.FC<ScoreTemplate> = ( { teamScore, setTeamScore } ) => {
             plus(setTeamScore, teamScore);
         }
 
-        setTouchPosition(null)
+        setTouchPosition(null);
     };
 
     return (
         <>
             <div className="absolute top-0 w-full h-full" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove}>
-            <button className={`absolute bottom-0 w-full h-1/2 text-5xl flex items-end justify-center ${win ? "opacity-50" : ""} ${teamScore <= 0 ? "opacity-10" : ""}`} onClick={() => minus(setTeamScore, teamScore)} disabled={teamScore <= 0}>
+            <button className={`absolute bottom-0 w-full h-1/2 text-5xl flex items-end justify-center ${win ? "opacity-50" : ""} ${teamScore <= 0 ? "opacity-10" : ""}`} onClick={() => minus(setTeamScore, teamScore)} disabled={teamScore <= 0 || touchPosition !== null}>
                 <FaMinus className="m-5" size={20}/> 
             </button>
 
-            <button className={`absolute top-0 w-full h-1/2 text-5xl flex items-start justify-center ${win ? "opacity-50" : ""} ${teamScore >= 99 ? "opacity-10" : ""}`} onClick={() => plus(setTeamScore, teamScore)} disabled={teamScore >= 99}>
+            <button className={`absolute top-0 w-full h-1/2 text-5xl flex items-start justify-center ${win ? "opacity-50" : ""} ${teamScore >= 99 ? "opacity-10" : ""}`} onClick={() => plus(setTeamScore, teamScore)} disabled={teamScore >= 99 || touchPosition !== null}>
                 <FaPlus className="m-5" size={20}/>
             </button>
             </div>
